@@ -108,6 +108,13 @@ a {
   gap: 1.1rem;
   margin-left: auto;
   align-items: baseline;
+  min-width: 0;
+}
+
+/* The signed-in email: one unbroken word that can be wider than a phone. */
+.masthead nav span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .masthead nav a {
