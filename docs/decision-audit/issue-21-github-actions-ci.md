@@ -4,12 +4,12 @@ Run: issue loop 2026-12-25 (cloud). Run-log PR: #25.
 
 ## 1. Actions referenced by major-version tag, not pinned to a commit
 
-- **Decision:** `actions/checkout@v4`, `actions/setup-node@v4`, `shivammathur/setup-php@v2`. Question answered: how are third-party actions referenced?
+- **Decision:** `actions/checkout@v5`, `actions/setup-node@v5`, `shivammathur/setup-php@v2`. Question answered: how are third-party actions referenced? (The first draft used `@v4` for the two GitHub actions; review moved them to `@v5`, which runs on the Node 24 action runtime.)
 - **Options considered:**
   - Major tags (chosen): readable, receive fixes automatically.
   - Full commit SHAs: the stricter supply-chain practice for a public repo, but the cloud session cannot read other repositories to look the SHAs up, and pins need Dependabot's `github-actions` ecosystem to stay current.
 - **Why:** What could be verified from this session. The workflow needs no secrets and has `contents: read` only, which limits what a compromised action could do.
-- **Blast radius & reversibility:** CI only. Newer major versions of these actions may exist; bumping is a one-line edit each.
+- **Blast radius & reversibility:** CI only. Bumping a version is a one-line edit each.
 - **To change it:** `.github/workflows/ci.yml` (`uses:` lines).
 - **Confidence:** medium.
 
@@ -38,4 +38,25 @@ Run: issue loop 2026-12-25 (cloud). Run-log PR: #25.
 - **Why:** The issue lists these two jobs. Dependabot (issue #20) covers advisories.
 - **Blast radius & reversibility:** CI only.
 - **To change it:** add jobs to `.github/workflows/ci.yml`.
+- **Confidence:** high.
+
+## 5. A newer push cancels a pull request's running CI, never a run on `main`
+
+- **Decision:** `cancel-in-progress` is true only for `pull_request` events.
+- **Options considered:**
+  - PR-only cancellation (chosen): saves minutes on PRs; every started `main` run finishes.
+  - Cancel everywhere (the plan's first shape): a quick second merge would cancel the first merge's run.
+  - Group `main` runs by commit SHA so even a queued run is never replaced: every `main` commit gets a result, at the cost of parallel runs after quick merges.
+- **Why:** Review finding; a result for each merge to `main` matters more than the minutes.
+- **Blast radius & reversibility:** CI only. A queued, not yet started `main` run can still be replaced by a later one.
+- **To change it:** the `concurrency` block in `.github/workflows/ci.yml`.
+- **Confidence:** high.
+
+## 6. `composer validate` before install
+
+- **Decision:** The backend job fails when `composer.lock` is stale against `composer.json`.
+- **Options considered:** validate step (chosen); rely on `composer install`, which only warns and exits 0.
+- **Why:** Review finding, reproduced. Mirrors what `npm ci` already does for the front end.
+- **Blast radius & reversibility:** A PR that edits `composer.json` without updating the lock now fails CI. Remove the step to undo.
+- **To change it:** the "Validate lock file" step.
 - **Confidence:** high.
