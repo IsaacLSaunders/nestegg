@@ -38,7 +38,7 @@ async function logout() {
   margin: 0 auto;
   padding: 0 1.5rem 1.5rem;
   border-top: 1px solid var(--line);
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-size: 0.78rem;
 }
 </style>
