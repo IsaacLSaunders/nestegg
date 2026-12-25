@@ -37,8 +37,13 @@ async function logout() {
   max-width: 1060px;
   margin: 0 auto;
   padding: 0 1.5rem 1.5rem;
-  border-top: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: 0.78rem;
+}
+
+.colophon p {
+  margin: 0 0 1em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
 }
 </style>
