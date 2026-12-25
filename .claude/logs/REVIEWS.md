@@ -156,3 +156,73 @@ Append-only. One entry per reviewed layer or review round: findings and their re
 
 **Gates after fixes (orchestrator re-run on `eb23e70`):** backend 77 tests / 293 assertions; mapping valid; `composer audit` clean; `composer validate` passes; type-check clean; lint clean; frontend 6 files / 39 tests; build succeeds; `npm audit` 5 moderate.
 
+---
+
+## Review: `fix/mobile-portfolio-layout` — issue #23 (layer 1 of 1), two rounds
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-25 |
+| Scope | Round 1: full review, branch vs `origin/main`. Round 2: scoped re-review of the fix commits |
+| Reviewed commits | Round 1 `6689b0a`; round 2 `80221de` |
+| Head after fixes | `9a37341` |
+| Reviewer | Independent subagent (did not write the change); the same reviewer did both rounds with its own browser measurements |
+| Verdict | Round 1: **Block**. Round 2: Approve |
+
+**Summary:** CSS layout fixes so no page scrolls sideways on a phone, plus `axisLabel.hideOverlap` on the shared chart axis. The first version measured 0 px overflow with the demo data but still overflowed with ordinary non-default input; the implementer's measurement table only covered default states.
+
+**Changed files:** `frontend/src/assets/main.css`, `frontend/src/views/PortfolioView.vue`, `PortfoliosView.vue`, `AccountView.vue`, `GoalSeekView.vue`, `frontend/src/components/AccountForm.vue`, `frontend/src/lib/projectionChart.ts`, `frontend/src/lib/__tests__/projectionChart.spec.ts`.
+
+**Before review (implementer concerns, orchestrator rulings):** at 320 px the account and goal-seek pages still overflowed (29 and 46 px) and a no-space name overflowed by 132 px at 390 px. Ruling: both in scope (the plan's Review Focus names long names); fixed in `525d330`, `f1c5a84`, `6689b0a`.
+
+### Round 1
+
+#### High
+
+1. **[Bug]** Goal-seek result tiles widen the page once a result shows: 13 px at 320 for $1M by 2035; 75–88 px at 320 and 5–18 px at 390 for ~$100M. `frontend/src/views/GoalSeekView.vue:170`.
+   - **Resolution:** fixed in `bbaa6fd` (one column under 600 px). Re-review: Addressed, with regression 11.
+
+#### Medium
+
+2. **[Bug]** A long signed-in email widens every page (from ~44 characters at 320, ~56 at 390). `frontend/src/assets/main.css:104`.
+   - **Resolution:** fixed in `bbaa6fd`. Re-review: Addressed (44, 56 and 64 characters fit).
+3. **[Bug]** `max-width: 16rem` on the accounts name link wraps ordinary long names at 1280. `frontend/src/views/PortfolioView.vue:255`.
+   - **Resolution:** fixed in `29ee647` (tight cap under 600 px only; 26rem above, since 28rem let a no-space name scroll the desktop table by 24 px). Re-review: Addressed.
+4. **[Bug]** On phones a spaced long name is crushed to 73 px (6–7 lines). `frontend/src/views/PortfolioView.vue:249`.
+   - **Resolution:** fixed in `29ee647` (10rem floor). Re-review: Addressed, see 12.
+
+#### Low
+
+5. **[Maintainability]** Duplicated `.field` and `.back-link` rules in scoped blocks.
+   - **Resolution:** fixed in `80221de` (moved to `main.css`). Re-review: Addressed; other forms unchanged.
+6. **[Style]** `.chart-head` did not wrap on the account and goal-seek pages.
+   - **Resolution:** fixed in `bbaa6fd`. Re-review: Addressed.
+7. **[Style]** Two closed selects truncate at 320 px.
+   - **Resolution:** **declined** (readable when opened and at 390 px; a copy change). Tracked in #31.
+8. **[Style]** The overview chart's legend overlaps the plot or top y label on narrow screens. `frontend/src/lib/projectionChart.ts:193`.
+   - **Resolution:** **declined** (inside the canvas; outside the x-axis requirement). Tracked in #31.
+9. **[Style]** No cue that the accounts table scrolls. `frontend/src/views/PortfolioView.vue:247`.
+   - **Resolution:** **declined** here. Tracked in #31.
+10. **[Testing]** The two new tests only assert the `hideOverlap` flag.
+    - **Resolution:** **declined** (overlap on a canvas cannot be unit-tested; rendering checks are the evidence).
+
+### Round 2 (new findings from the fix commits)
+
+#### Medium
+
+11. **[Bug]** Regression from `bbaa6fd`: at 901–920 px an ordinary goal-seek per-year figure broke mid-number ("$101,67 / 3"). `frontend/src/views/GoalSeekView.vue:168-173`.
+    - **Resolution:** fixed in `9a37341` (`minmax(0, 2fr) minmax(max-content, 1fr)` above 600 px). The implementer's width sweep also found the account page's ending balance split at 601–1280 px for a nine-digit balance; fixed in the same commit with a full-row tile for figures longer than 10 characters (`isLong`).
+
+#### Low
+
+12. **[Style]** The name-column floor stopped at 600 px; the name was still 73 px wide at 601–700 px. `frontend/src/views/PortfolioView.vue:257`.
+    - **Resolution:** fixed in `9a37341` (floor applies up to 900 px; above that the column is already at least 237 px wide, and a floor at every width moved the desktop columns).
+
+**Positive observations:** the action-cell fix is the only desktop pixel change with demo data; `minmax(min(19rem, 100%), 1fr)` and the fieldset `min-width: 0` address causes, not symptoms; `App.vue` untouched.
+
+**Security checklist:** pass. Layout and chart-option changes only.
+
+**Not re-reviewed by the subagent:** commit `9a37341`. The orchestrator read its diff and verified it directly (below).
+
+**Gates and checks after fixes (orchestrator, on `9a37341`):** type-check clean; lint clean; frontend 6 files / 41 tests; build succeeds; backend 77 tests / 293 assertions. In a browser at 320, 390, 901 and 1280 px: sign-in, register, portfolios, portfolio, account, goal seek and goal seek with a $1M-by-2035 result all 0 px overflow; no tile figure on more than one line.
+

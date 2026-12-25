@@ -57,5 +57,5 @@ Run: issue loop 2026-12-25 (cloud). Run-log PR: #25.
 
 ## Found, not fixed
 
-- `frontend/package.json` `engines` (`^22.18.0 || >=24.12.0`) is looser than what some dev dependencies require (`^22.22.2 || ^24.15.0`). Already true on `main` through `npm-run-all2`; wider after this update. Follow-up issue filed.
-- Vitest now warns that `vitest.config.ts` imports `./vite.config` without an extension, which a future Vite default (`configLoader: 'native'`) will not support. Not a failure today. Included in the same follow-up issue.
+- `frontend/package.json` `engines` (`^22.18.0 || >=24.12.0`) is looser than what some dev dependencies require (`^22.22.2 || ^24.15.0`). Already true on `main` through `npm-run-all2`; wider after this update. Tracked in #30.
+- Vitest now warns that `vitest.config.ts` imports `./vite.config` without an extension, which a future Vite default (`configLoader: 'native'`) will not support. Not a failure today. Tracked in #30.
