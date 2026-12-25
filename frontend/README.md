@@ -14,7 +14,8 @@ make up
 
 The app is then at http://localhost:5173.
 
-To run it standalone, from `frontend/`:
+To run it standalone, you need Node `^22.18.0 || >=24.12.0` and the API already running at the proxy target
+(below). Then, from `frontend/`:
 
 ```sh
 npm install
@@ -24,7 +25,7 @@ npm run dev
 The dev server proxies `/api` to `VITE_API_PROXY_TARGET` (default `http://localhost:8000`):
 
 ```sh
-VITE_API_PROXY_TARGET=http://localhost:8000 npm run dev
+VITE_API_PROXY_TARGET=http://localhost:9000 npm run dev
 ```
 
 ## Scripts
