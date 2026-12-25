@@ -95,7 +95,7 @@ async function save() {
 
 <template>
   <section v-if="found">
-    <p class="small"><RouterLink :to="`/portfolios/${found.portfolio.id}`">← {{ found.portfolio.name }}</RouterLink></p>
+    <p class="small back-link"><RouterLink :to="`/portfolios/${found.portfolio.id}`">← {{ found.portfolio.name }}</RouterLink></p>
     <div class="head-row">
       <h1>{{ found.account.name }}</h1>
       <RouterLink class="btn" :to="`/accounts/${found.account.id}/goal-seek`">Goal seek →</RouterLink>
@@ -153,7 +153,8 @@ async function save() {
 </template>
 
 <style scoped>
-.head-row { display: flex; justify-content: space-between; align-items: baseline; }
+.back-link { overflow-wrap: anywhere; }
+.head-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: baseline; }
 .layout { display: grid; grid-template-columns: minmax(20rem, 26rem) 1fr; gap: 1.25rem; align-items: start; }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin-bottom: 0.75rem; }

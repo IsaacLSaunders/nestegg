@@ -86,7 +86,7 @@ const chartOption = computed(() => {
 
 <template>
   <section v-if="found">
-    <p class="small"><RouterLink :to="`/accounts/${found.account.id}`">← {{ found.account.name }}</RouterLink></p>
+    <p class="small back-link"><RouterLink :to="`/accounts/${found.account.id}`">← {{ found.account.name }}</RouterLink></p>
     <h1>Goal seek</h1>
     <p class="muted small">
       Work backwards: set the goal, and Nestegg solves the starting monthly contribution
@@ -160,6 +160,7 @@ const chartOption = computed(() => {
 </template>
 
 <style scoped>
+.back-link { overflow-wrap: anywhere; }
 .layout { display: grid; grid-template-columns: minmax(20rem, 26rem) 1fr; gap: 1.25rem; align-items: start; }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 .panel { display: grid; gap: 1rem; }

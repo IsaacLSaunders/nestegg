@@ -48,6 +48,8 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
   color: var(--ink);
   margin: 0 0 0.4em;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 h1 { font-size: 2rem; }
