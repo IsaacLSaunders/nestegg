@@ -32,3 +32,7 @@ make up        # build and start everything
 | `make test-front` | frontend Vitest suite |
 | `make migrate` | run Doctrine migrations |
 | `make fixtures` | load dev fixtures |
+
+## Disclaimer
+
+Nestegg is a planning tool, not financial, tax or investment advice. Its projections are estimates built from the assumptions you enter and a simplified flat-rate tax model; they are not predictions or guarantees. Talk to a qualified professional before making financial decisions.
