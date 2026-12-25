@@ -86,7 +86,7 @@ const chartOption = computed(() => {
 
 <template>
   <section v-if="found">
-    <p class="small"><RouterLink :to="`/accounts/${found.account.id}`">← {{ found.account.name }}</RouterLink></p>
+    <p class="small back-link"><RouterLink :to="`/accounts/${found.account.id}`">← {{ found.account.name }}</RouterLink></p>
     <h1>Goal seek</h1>
     <p class="muted small">
       Work backwards: set the goal, and Nestegg solves the starting monthly contribution
@@ -165,12 +165,15 @@ const chartOption = computed(() => {
 .panel { display: grid; gap: 1rem; }
 .goal-card { border-left: 3px solid var(--copper); }
 .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
-.tile { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; }
+.tile { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; min-width: 0; }
 .tile-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
-.tile-value { font-size: 1.4rem; font-weight: 600; }
+.tile-value { font-size: 1.4rem; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+/* The narrow tile grows to its figure, so the number is never split mid-way. */
+@media (min-width: 601px) { .tiles { grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr); } }
 .hero .tile-value { color: var(--green-deep); font-size: 1.8rem; }
 .per { font-size: 0.9rem; color: var(--ink-faint); }
 .unattainable { border-left: 3px solid var(--danger); }
-.chart-head { display: flex; justify-content: space-between; align-items: baseline; }
+.chart-head { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: baseline; }
 .toggle { display: inline-flex; gap: 0.4rem; align-items: center; }
 </style>

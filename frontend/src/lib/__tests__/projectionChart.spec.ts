@@ -54,6 +54,11 @@ describe('buildProjectionOption', () => {
     expect(JSON.stringify(series?.markArea)).toContain('2026-07')
     expect(JSON.stringify(series?.markArea)).not.toContain('2020-01')
   })
+
+  it('lets the chart hide x-axis labels that would overlap', () => {
+    const opt = buildProjectionOption({ months, real: false, depletionDate: null, drawdownStart: null, drawdownEnd: null, birthDate: null })
+    expect((opt.xAxis as { axisLabel: { hideOverlap?: boolean } }).axisLabel.hideOverlap).toBe(true)
+  })
 })
 
 describe('buildPortfolioOption', () => {
@@ -130,5 +135,10 @@ describe('buildPortfolioOption', () => {
     expect(rendered).toContain('Apr 2047')
     expect(rendered).toContain('$249,809')
     expect(rendered).toContain('$578,271')
+  })
+
+  it('lets the chart hide x-axis labels that would overlap', () => {
+    const opt = buildPortfolioOption({ accounts, total, real: false, stacked: false, birthDate: null, drawdownWindows: [] })
+    expect((opt.xAxis as { axisLabel: { hideOverlap?: boolean } }).axisLabel.hideOverlap).toBe(true)
   })
 })

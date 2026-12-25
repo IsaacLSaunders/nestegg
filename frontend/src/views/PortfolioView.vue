@@ -206,47 +206,56 @@ const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD
       />
     </div>
 
-    <table v-if="portfolio.accounts.length" class="accounts">
-      <thead>
-        <tr>
-          <th>Name</th><th>Type</th><th class="num">Starting</th><th class="num">Return</th>
-          <th class="num">Monthly in</th><th class="num">Drawdown</th><th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="a in portfolio.accounts" :key="a.id">
-          <td><RouterLink :to="`/accounts/${a.id}`">{{ a.name }}</RouterLink></td>
-          <td class="small muted">{{ a.type.replace(/_/g, ' ') }}</td>
-          <td class="num figure">{{ money.format(a.startingBalance) }}</td>
-          <td class="num figure">{{ (a.annualReturnRate * 100).toFixed(1) }}%</td>
-          <td class="num figure">{{ money.format(a.contribution.monthlyAmount) }}</td>
-          <td class="num figure">
-            {{ a.drawdown.amount === null ? '—' : `${money.format(a.drawdown.amount)}/${a.drawdown.frequency === 'weekly' ? 'wk' : 'mo'}` }}
-          </td>
-          <td class="row-actions">
-            <button class="btn-link" @click="editingAccount = a; addingAccount = false">Edit</button>
-            <button class="btn-link danger" @click="removeAccount(a)">Delete</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div v-if="portfolio.accounts.length" class="table-scroll">
+      <table class="accounts">
+        <thead>
+          <tr>
+            <th>Name</th><th>Type</th><th class="num">Starting</th><th class="num">Return</th>
+            <th class="num">Monthly in</th><th class="num">Drawdown</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="a in portfolio.accounts" :key="a.id">
+            <td><RouterLink :to="`/accounts/${a.id}`">{{ a.name }}</RouterLink></td>
+            <td class="small muted">{{ a.type.replace(/_/g, ' ') }}</td>
+            <td class="num figure">{{ money.format(a.startingBalance) }}</td>
+            <td class="num figure">{{ (a.annualReturnRate * 100).toFixed(1) }}%</td>
+            <td class="num figure">{{ money.format(a.contribution.monthlyAmount) }}</td>
+            <td class="num figure">
+              {{ a.drawdown.amount === null ? '—' : `${money.format(a.drawdown.amount)}/${a.drawdown.frequency === 'weekly' ? 'wk' : 'mo'}` }}
+            </td>
+            <td>
+              <div class="row-actions">
+                <button class="btn-link" @click="editingAccount = a; addingAccount = false">Edit</button>
+                <button class="btn-link danger" @click="removeAccount(a)">Delete</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <p v-else class="muted">No accounts yet — add a 401k, IRA, brokerage, 529, or cash savings.</p>
   </section>
   <p v-else-if="store.loaded" class="muted">Portfolio not found. <RouterLink to="/portfolios">Back to portfolios</RouterLink></p>
 </template>
 
 <style scoped>
-.head-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1rem; }
+.head-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: baseline; margin-top: 1rem; }
 .settings { max-width: 26rem; margin-bottom: 1rem; }
 .chart-card { margin-top: 1rem; }
-.chart-head { display: flex; justify-content: space-between; align-items: baseline; }
+.chart-head { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: baseline; }
 .chart-toggles { display: flex; gap: 1rem; }
 .toggle { display: inline-flex; gap: 0.4rem; align-items: center; }
 .row { display: flex; gap: 0.5rem; }
-.accounts { width: 100%; border-collapse: collapse; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius); }
+.table-scroll { overflow-x: auto; }
+.accounts { width: 100%; min-width: 40rem; border-collapse: collapse; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius); }
 .accounts th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); padding: 0.55rem 0.8rem; border-bottom: 2px solid var(--line); }
 .accounts td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
 .accounts .num { text-align: right; }
+.accounts td:first-child a { display: inline-block; max-width: 26rem; overflow-wrap: break-word; }
+/* A floor for the name column while the table is squeezed; wider screens size it unaided. */
+@media (max-width: 900px) { .accounts td:first-child a { min-width: 10rem; } }
+@media (max-width: 600px) { .accounts td:first-child a { max-width: 16rem; } }
 .row-actions { display: flex; gap: 0.75rem; justify-content: flex-end; }
 .danger { color: var(--danger); }
 </style>
