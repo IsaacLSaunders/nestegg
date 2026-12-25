@@ -1,54 +1,49 @@
-# frontend
+# Nestegg frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+The Vue 3 + TypeScript single-page app for Nestegg. It talks to the Symfony API under `/api`.
+All projection math lives in the backend, never here, per
+[ADR-0001](../docs/adr/0001-backend-only-projection-engine.md).
 
-## Recommended IDE Setup
+## Running
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Normally you run it with the rest of the stack, from the repo root:
 
-## Recommended Browser Setup
+```sh
+make up
+```
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+The app is then at http://localhost:5173.
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+To run it standalone, from `frontend/`:
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+The dev server proxies `/api` to `VITE_API_PROXY_TARGET` (default `http://localhost:8000`):
 
 ```sh
-npm run build
+VITE_API_PROXY_TARGET=http://localhost:8000 npm run dev
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## Scripts
 
-```sh
-npm run test:unit
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | start the Vite dev server |
+| `npm run build` | type-check and build for production |
+| `npm run type-check` | check types with `vue-tsc` |
+| `npm run lint:check` | run oxlint and ESLint on `src/` without changing files |
+| `npm run lint` | run oxlint and ESLint, fixing what they can |
+| `npm run test:unit` | run the Vitest tests (add `-- --run` to skip watch mode) |
+| `npm run format` | format `src/` with Prettier |
 
-### Lint with [ESLint](https://eslint.org/)
+## Layout
 
-```sh
-npm run lint
-```
+- `src/api`: HTTP client for the backend and the API's TypeScript types
+- `src/stores`: Pinia stores for the signed-in user and portfolios
+- `src/lib`: helpers for formatting, account payloads, chart options and debounced requests
+- `src/components`: reusable components (account form, ledger chart, percent input)
+- `src/views`: one component per page
+- `src/router`: route table and the sign-in guard
