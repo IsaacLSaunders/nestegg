@@ -11,6 +11,7 @@ const router = createRouter({
     { path: '/accounts/:id(\\d+)/goal-seek', name: 'goal-seek', component: () => import('../views/GoalSeekView.vue') },
     { path: '/login', name: 'login', component: () => import('../views/LoginView.vue'), meta: { public: true } },
     { path: '/register', name: 'register', component: () => import('../views/RegisterView.vue'), meta: { public: true } },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFoundView.vue') },
   ],
 })
 
