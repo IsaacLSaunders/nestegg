@@ -59,6 +59,7 @@ function baseOption(dates: string[], birthDate: string | null): EChartsOption {
           return value.slice(0, 4) + (age === null ? '' : `\n${age}`)
         },
         interval: 0,
+        hideOverlap: true,
       },
     },
     yAxis: {
