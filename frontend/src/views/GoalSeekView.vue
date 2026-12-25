@@ -165,6 +165,7 @@ const chartOption = computed(() => {
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 .panel { display: grid; gap: 1rem; }
 .goal-card { border-left: 3px solid var(--copper); }
+.field { grid-template-columns: minmax(0, 1fr); }
 .tiles { display: grid; grid-template-columns: 2fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
 .tile { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; }
 .tile-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
