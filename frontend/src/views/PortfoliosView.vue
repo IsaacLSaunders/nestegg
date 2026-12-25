@@ -91,7 +91,7 @@ async function remove(id: number, name: string) {
 
 <style scoped>
 .head-row { display: flex; justify-content: space-between; align-items: baseline; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1rem; margin-top: 1rem; }
 .row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
 .create-form { margin: 1rem 0; max-width: 30rem; }
 </style>
