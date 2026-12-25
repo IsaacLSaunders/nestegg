@@ -252,7 +252,8 @@ const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD
 .accounts th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); padding: 0.55rem 0.8rem; border-bottom: 2px solid var(--line); }
 .accounts td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
 .accounts .num { text-align: right; }
-.accounts td:first-child a { display: inline-block; max-width: 16rem; overflow-wrap: break-word; }
+.accounts td:first-child a { display: inline-block; max-width: 26rem; overflow-wrap: break-word; }
+@media (max-width: 600px) { .accounts td:first-child a { min-width: 10rem; max-width: 16rem; } }
 .row-actions { display: flex; gap: 0.75rem; justify-content: flex-end; }
 .danger { color: var(--danger); }
 </style>
