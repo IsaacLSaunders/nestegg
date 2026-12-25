@@ -177,7 +177,7 @@ a {
   white-space: nowrap;
 }
 
-.field { display: grid; gap: 0.25rem; margin-bottom: 0.9rem; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; margin-bottom: 0.9rem; }
 
 .field label {
   font-size: 0.78rem;
@@ -216,6 +216,9 @@ a {
   font-size: 0.85rem;
   margin-bottom: 0.9rem;
 }
+
+/* "Back to …" links that show a user-entered name. */
+.back-link { overflow-wrap: anywhere; }
 
 .muted { color: var(--ink-faint); }
 .small { font-size: 0.82rem; }

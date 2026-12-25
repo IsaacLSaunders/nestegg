@@ -174,7 +174,6 @@ function submit() {
 <style scoped>
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.25rem; }
 fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; margin: 0; min-width: 0; }
-.field { grid-template-columns: minmax(0, 1fr); }
 legend { font-family: var(--font-display); font-size: 1rem; padding: 0 0.4rem; }
 .toggle { display: inline-flex; gap: 0.4rem; align-items: center; text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
 .row { display: flex; gap: 0.5rem; margin-top: 1rem; }
