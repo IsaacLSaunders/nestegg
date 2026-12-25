@@ -27,4 +27,18 @@ async function logout() {
   <main class="page">
     <RouterView />
   </main>
+  <footer class="colophon">
+    <p>Nestegg is a planning tool, not financial advice. Projections are estimates built from the assumptions you enter — they are not predictions or guarantees.</p>
+  </footer>
 </template>
+
+<style scoped>
+.colophon {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+}
+</style>
