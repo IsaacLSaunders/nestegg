@@ -80,6 +80,10 @@ const chartOption = computed(() => {
   })
 })
 
+// A 10rem tile holds about ten characters of a figure; a longer one takes the whole row
+// instead of being split mid-number.
+const isLong = (figure: string) => figure.length > 10
+
 async function save() {
   if (!draft.value || !found.value) return
   saveError.value = ''
@@ -109,7 +113,7 @@ async function save() {
 
       <div class="results">
         <div v-if="data" class="tiles">
-          <div class="tile card">
+          <div class="tile card" :class="{ long: isLong(money(real ? data.summary.endingRealBalance : data.summary.endingBalance)) }">
             <span class="tile-label">Ending balance</span>
             <span class="tile-value figure">{{ money(real ? data.summary.endingRealBalance : data.summary.endingBalance) }}</span>
           </div>
@@ -117,11 +121,11 @@ async function save() {
             <span class="tile-label">Runs dry</span>
             <span class="tile-value figure">{{ data.summary.depletionDate ? monthLabel(data.summary.depletionDate) : 'Never' }}</span>
           </div>
-          <div class="tile card">
+          <div class="tile card" :class="{ long: isLong(money(data.summary.totalContributions)) }">
             <span class="tile-label">Total contributed</span>
             <span class="tile-value figure">{{ money(data.summary.totalContributions) }}</span>
           </div>
-          <div class="tile card">
+          <div class="tile card" :class="{ long: isLong(money(data.summary.totalTaxPaid)) }">
             <span class="tile-label">Total tax</span>
             <span class="tile-value figure">{{ money(data.summary.totalTaxPaid) }}</span>
           </div>
@@ -162,6 +166,7 @@ async function save() {
 .tile-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .tile-value { font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile.long { grid-column: 1 / -1; }
 .tile.danger .tile-value { color: var(--danger); }
 .chart-head { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: baseline; }
 .toggle { display: inline-flex; gap: 0.4rem; align-items: center; }

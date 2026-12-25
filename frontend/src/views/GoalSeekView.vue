@@ -169,6 +169,8 @@ const chartOption = computed(() => {
 .tile-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .tile-value { font-size: 1.4rem; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+/* The narrow tile grows to its figure, so the number is never split mid-way. */
+@media (min-width: 601px) { .tiles { grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr); } }
 .hero .tile-value { color: var(--green-deep); font-size: 1.8rem; }
 .per { font-size: 0.9rem; color: var(--ink-faint); }
 .unattainable { border-left: 3px solid var(--danger); }
